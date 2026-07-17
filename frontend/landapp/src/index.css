@@ -1,0 +1,18 @@
+/* Reset margins so Tailwind controls all layout */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  /* Let each page control its own width/layout */
+  width: 100%;
+  min-height: 100svh;
+}

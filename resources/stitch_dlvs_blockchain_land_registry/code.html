@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DLVS – Digital Land Verification System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "secondary-container": "#8ff780",
+                        "surface-tint": "#476083",
+                        "on-secondary-fixed-variant": "#005307",
+                        "primary-fixed": "#d4e3ff",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#6f88ad",
+                        "secondary": "#006e0c",
+                        "on-secondary-fixed": "#002201",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#4c3f00",
+                        "on-primary-fixed-variant": "#2f486a",
+                        "primary": "#000613",
+                        "on-error": "#ffffff",
+                        "tertiary": "#705d00",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#001f3f",
+                        "secondary-fixed": "#92fa83",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#00730d",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d8dadc",
+                        "surface": "#f7f9fb",
+                        "on-surface-variant": "#43474e",
+                        "surface-container": "#eceef0",
+                        "tertiary-fixed-dim": "#e9c400",
+                        "primary-fixed-dim": "#afc8f0",
+                        "outline": "#74777f",
+                        "on-tertiary-fixed": "#221b00",
+                        "outline-variant": "#c4c6cf",
+                        "inverse-primary": "#afc8f0",
+                        "tertiary-container": "#c9a900",
+                        "secondary-fixed-dim": "#77dd6a",
+                        "tertiary-fixed": "#ffe16d",
+                        "on-background": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-fixed": "#001c3a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(146, 250, 131, 0.3);
+        }
+        .custom-timeline::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: #001f3f;
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface selection:bg-secondary-fixed-dim selection:text-on-secondary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<img alt="DLVS Logo" class="w-10 h-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZAh2UogFmqz_eKJcyufGQZplQ1yfux_S5ce0akK9ADZAb1Zqg_TGjloWDRMSKLXZQmWvZ6O4bzbnzfasu8R5NWp5HTzE4rg9lR19TBNG5uvD4UPI7iutj5Cdahtjs9G7N07s8jK1xmVJU2brDnrjIqm8hmGJecvWgFEeH3ez-ySWGgEhFUj54alUhDkAQUC9iZx_djKVwmgF5TU37byWXGBbUHO6kCfLJUFvbUoSgsLokAsPutTNiyA"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">DLVS</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform hidden md:block">
+                Verify Land Title
+            </button>
+<button class="md:hidden text-primary" onclick="toggleMenu()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Drawer Overlay -->
+<div class="fixed inset-0 bg-black/40 z-[60] hidden transition-opacity" id="drawer-overlay" onclick="toggleMenu()"></div>
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-surface z-[70] -translate-x-full transition-transform duration-300 p-6 shadow-lg" id="mobile-drawer">
+<div class="flex justify-between items-center mb-10">
+<span class="font-headline-md text-headline-md font-bold text-primary">DLVS Menu</span>
+<button onclick="toggleMenu()"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="flex flex-col gap-4">
+<a class="flex items-center gap-4 p-4 bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">home</span> Home
+            </a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">account_tree</span> How it Works
+            </a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">gavel</span> For Government
+            </a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">groups</span> For Citizens
+            </a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">contact_support</span> Contact
+            </a>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-12 md:py-24 max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary leading-tight">
+                        Secure. Transparent. Immutable Land Ownership.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Eliminating land fraud through blockchain technology. We provide a decentralized source of truth for property rights.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 hover:shadow-xl transition-all active:scale-95">
+                            Verify a Title
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border-2 border-outline text-primary px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-surface-container-high transition-all active:scale-95">
+                            Learn How It Works
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-secondary-fixed/20 rounded-3xl blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+<img class="relative rounded-2xl w-full h-auto object-cover border border-outline-variant shadow-2xl" data-alt="A high-tech isometric 3D illustration of a glowing, transparent digital land parcel map being verified on a blockchain network. The scene uses deep navy and vibrant teal lighting to evoke security and transparency. Glowing data nodes are connected by lines of light above a stylized terrain, representing an immutable digital ledger in a professional, modern GovTech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyHUCoCygOh_VXlYQ5cfrwnEGqq5RtbbP0WyRiAazVE9xlUZICFbMuw0aVrOmy_7VkF_t1R5xw9fTHo1uKotNf7qUFhdqTbZF6BRby0HLq_HUamm3OrKVfFz6TGI7XmYCLLNS6j0uG68lBIeedLJvaOCDYXSf_viloJDmFCJpQOCofzKgFuif4ccWSe5IaExKjunAjIAb_9VTzsXO4bmXSZLeNyKzqHlIDqTtqSR8jPJzn9NPz2OlITg"/>
+</div>
+</div>
+</section>
+<!-- Impact Stats -->
+<section class="bg-primary-container text-on-primary-fixed-variant py-12">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<div>
+<div class="font-headline-lg text-headline-lg text-secondary-fixed">70%</div>
+<div class="font-label-sm text-label-sm text-primary-fixed/80">Lack Proper Titles</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-secondary-fixed">$1T+</div>
+<div class="font-label-sm text-label-sm text-primary-fixed/80">Lost to Fraud</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-secondary-fixed">80%</div>
+<div class="font-label-sm text-label-sm text-primary-fixed/80">Fraud Reduction</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-secondary-fixed">Min</div>
+<div class="font-label-sm text-label-sm text-primary-fixed/80">Title Transfers</div>
+</div>
+</div>
+</section>
+<!-- Problem Section (Bento Grid Style) -->
+<section class="px-margin-mobile md:px-margin-desktop py-24 max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<span class="font-label-md text-label-md text-secondary font-bold tracking-widest uppercase mb-4 block">The Challenge</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Systemic Land Registry Failures</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Forged Titles -->
+<div class="p-8 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-error transition-colors">
+<span class="material-symbols-outlined text-4xl text-error mb-4" style="font-variation-settings: 'FILL' 1;">content_copy</span>
+<h3 class="font-headline-md text-headline-md mb-2">Forged Titles</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Counterfeit documentation leads to years of legal disputes and property loss.</p>
+</div>
+<!-- Manual Delays -->
+<div class="p-8 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">hourglass_empty</span>
+<h3 class="font-headline-md text-headline-md mb-2">Manual Delays</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Bureaucratic bottlenecks turn simple transfers into multi-month ordeals.</p>
+</div>
+<!-- Lack of Transparency -->
+<div class="p-8 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-colors">
+<span class="material-symbols-outlined text-4xl text-secondary mb-4">visibility_off</span>
+<h3 class="font-headline-md text-headline-md mb-2">Lack of Transparency</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Opaque processes allow for bribery and unauthorized alterations of records.</p>
+</div>
+<!-- Data Loss -->
+<div class="p-8 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-error transition-colors">
+<span class="material-symbols-outlined text-4xl text-error mb-4">cloud_off</span>
+<h3 class="font-headline-md text-headline-md mb-2">Data Loss</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Paper records are vulnerable to fire, water damage, and physical theft.</p>
+</div>
+<!-- Land Disputes -->
+<div class="p-8 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">balance</span>
+<h3 class="font-headline-md text-headline-md mb-2">Land Disputes</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Unclear ownership claims clog courts and stall economic development.</p>
+</div>
+<!-- Exclusion -->
+<div class="p-8 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-colors">
+<span class="material-symbols-outlined text-4xl text-secondary mb-4">person_off</span>
+<h3 class="font-headline-md text-headline-md mb-2">Exclusion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Marginalized groups frequently lose rights due to lack of formal registration.</p>
+</div>
+</div>
+</section>
+<!-- How It Works (Vertical Flow for Mobile) -->
+<section class="bg-surface-container-low py-24">
+<div class="px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary">Verification Journey</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">A streamlined 4-step process to secure your assets.</p>
+</div>
+<div class="relative custom-timeline space-y-12">
+<!-- Step 1 -->
+<div class="relative pl-14 group">
+<div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold z-10 group-hover:scale-110 transition-transform">1</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant">
+<h4 class="font-headline-md text-headline-md mb-2">Register Identity (DID)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Create a secure Decentralized Identity anchored to your biometric data.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-14 group">
+<div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold z-10 group-hover:scale-110 transition-transform">2</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant">
+<h4 class="font-headline-md text-headline-md mb-2">Submit Land Record</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Upload geospatial data and existing titles for automated cross-referencing.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-14 group">
+<div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold z-10 group-hover:scale-110 transition-transform">3</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant">
+<h4 class="font-headline-md text-headline-md mb-2">Smart Contract Execution</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Legal logic is automatically applied to validate transfer rights and taxes.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative pl-14 group">
+<div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold z-10 group-hover:scale-110 transition-transform">4</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border-2 border-secondary/20">
+<h4 class="font-headline-md text-headline-md mb-2 flex items-center gap-2">Immutable Record <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span></h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The final record is timestamped and cryptographically secured on the global ledger.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features/Architecture Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-24 max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center mb-16">The DLVS Engine</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Blockchain Ledger -->
+<div class="group relative bg-primary-container p-1 rounded-2xl overflow-hidden hover:shadow-2xl transition-all">
+<div class="bg-surface-container-lowest h-full w-full p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">token</span>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary">Blockchain Ledger</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tamper-proof distributed network ensuring that no single entity can alter records.</p>
+</div>
+</div>
+<!-- Smart Contracts -->
+<div class="group relative bg-primary-container p-1 rounded-2xl overflow-hidden hover:shadow-2xl transition-all">
+<div class="bg-surface-container-lowest h-full w-full p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">terminal</span>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary">Smart Contracts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Self-executing agreements that automate compliance and eliminate middlemen.</p>
+</div>
+</div>
+<!-- Digital Identity -->
+<div class="group relative bg-primary-container p-1 rounded-2xl overflow-hidden hover:shadow-2xl transition-all">
+<div class="bg-surface-container-lowest h-full w-full p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">fingerprint</span>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary">Digital Identity (DID)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">SSI-based identification ensuring privacy while proving absolute owner ownership.</p>
+</div>
+</div>
+<!-- Geospatial Integration -->
+<div class="group relative bg-primary-container p-1 rounded-2xl overflow-hidden hover:shadow-2xl transition-all">
+<div class="bg-surface-container-lowest h-full w-full p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">map</span>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary">GIS Integration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Satellite-verified parcel boundaries layered with real-time property data.</p>
+</div>
+</div>
+<!-- Public Portal -->
+<div class="group relative bg-primary-container p-1 rounded-2xl overflow-hidden hover:shadow-2xl transition-all">
+<div class="bg-surface-container-lowest h-full w-full p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">public</span>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary">Verification Portal</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">An open, accessible interface for anyone to verify the legitimacy of a title.</p>
+</div>
+</div>
+<!-- Audit Trail -->
+<div class="group relative bg-primary-container p-1 rounded-2xl overflow-hidden hover:shadow-2xl transition-all">
+<div class="bg-surface-container-lowest h-full w-full p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">analytics</span>
+<h3 class="font-headline-md text-headline-md mb-3 text-primary">Audit & Analytics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Full provenance history of every plot, viewable by authorized auditors.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Audience Section -->
+<section class="bg-primary py-24 text-on-primary">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center mb-16">Built for Every Stakeholder</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Citizens -->
+<div class="glass-panel p-8 rounded-3xl border border-white/10 flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl">person</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">For Citizens</h3>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-3">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Instant title verification</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Secure transfer of assets</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Reduced legal fees</li>
+</ul>
+</div>
+<!-- Surveyors -->
+<div class="glass-panel p-8 rounded-3xl border border-white/10 flex flex-col items-center text-center scale-105 shadow-2xl relative z-10">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl">architecture</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">For Surveyors</h3>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-3">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> GIS data integration</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Digital record anchoring</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Proof of physical audit</li>
+</ul>
+</div>
+<!-- Government -->
+<div class="glass-panel p-8 rounded-3xl border border-white/10 flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl">account_balance</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">For Government</h3>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-3">
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Automated revenue collection</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Eradication of registry corruption</li>
+<li class="flex items-start gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Real-time data dashboards</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-container-low border-t border-outline-variant mt-24">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-12 gap-8 max-w-container-max mx-auto">
+<div class="flex flex-col gap-4 text-center md:text-left">
+<div class="flex items-center gap-3 justify-center md:justify-start">
+<img alt="DLVS Logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZAh2UogFmqz_eKJcyufGQZplQ1yfux_S5ce0akK9ADZAb1Zqg_TGjloWDRMSKLXZQmWvZ6O4bzbnzfasu8R5NWp5HTzE4rg9lR19TBNG5uvD4UPI7iutj5Cdahtjs9G7N07s8jK1xmVJU2brDnrjIqm8hmGJecvWgFEeH3ez-ySWGgEhFUj54alUhDkAQUC9iZx_djKVwmgF5TU37byWXGBbUHO6kCfLJUFvbUoSgsLokAsPutTNiyA"/>
+<span class="font-label-md text-label-md font-bold text-primary">DLVS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">
+                    Advancing property rights through the intersection of governance and cryptography.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-x-12 gap-y-4">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Blockchain Explorer</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Node Status</a>
+</div>
+<div class="text-center md:text-right border-t md:border-t-0 border-outline-variant pt-8 md:pt-0 w-full md:w-auto">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    A Concept by Abass Kanu, Computer Science, Central University
+                </p>
+<div class="mt-4 flex gap-4 justify-center md:justify-end">
+<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center cursor-pointer hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">share</span>
+</span>
+<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center cursor-pointer hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">mail</span>
+</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        function toggleMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const isOpen = !drawer.classList.contains('-translate-x-full');
+            
+            if (isOpen) {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            } else {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Scroll Reveal Effect
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

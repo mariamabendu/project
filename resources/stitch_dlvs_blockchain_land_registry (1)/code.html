@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DLVS Admin | Digital Land Verification System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .kpi-card-glow:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#d8dadc",
+                      "surface": "#f7f9fb",
+                      "on-surface": "#191c1e",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#43474e",
+                      "primary-fixed-dim": "#afc8f0",
+                      "tertiary-fixed-dim": "#e9c400",
+                      "surface-container": "#eceef0",
+                      "outline": "#74777f",
+                      "on-tertiary-fixed": "#221b00",
+                      "tertiary-fixed": "#ffe16d",
+                      "tertiary-container": "#c9a900",
+                      "secondary-fixed-dim": "#77dd6a",
+                      "on-background": "#191c1e",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#2d3133",
+                      "outline-variant": "#c4c6cf",
+                      "inverse-primary": "#afc8f0",
+                      "surface-container-high": "#e6e8ea",
+                      "on-primary-fixed": "#001c3a",
+                      "surface-tint": "#476083",
+                      "secondary-container": "#8ff780",
+                      "surface-bright": "#f7f9fb",
+                      "on-tertiary-fixed-variant": "#544600",
+                      "secondary": "#006e0c",
+                      "on-secondary-fixed": "#002201",
+                      "primary-fixed": "#d4e3ff",
+                      "on-secondary-fixed-variant": "#005307",
+                      "on-primary-container": "#6f88ad",
+                      "background": "#f7f9fb",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-tertiary-container": "#4c3f00",
+                      "on-primary-fixed-variant": "#2f486a",
+                      "primary": "#000613",
+                      "on-error": "#ffffff",
+                      "tertiary": "#705d00",
+                      "surface-container-low": "#f2f4f6",
+                      "inverse-on-surface": "#eff1f3",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#001f3f",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#00730d",
+                      "secondary-fixed": "#92fa83",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "headline-xl-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-xl": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container shadow-sm flex flex-col py-gutter px-base z-50 overflow-y-auto custom-scrollbar">
+<div class="mb-10 px-4">
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight">DLVS Admin</h1>
+<p class="text-label-md font-label-md text-on-surface-variant opacity-70 uppercase tracking-widest">Government Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-r-4 border-primary bg-surface-container-highest transition-transform duration-150 active:scale-[0.99]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-body-md font-body-md">Land Records</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="text-body-md font-body-md">Verifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="text-body-md font-body-md">Smart Contracts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="text-body-md font-body-md">Disputes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-body-md font-body-md">GIS Map</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-body-md font-body-md">Audit Trail</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-body-md font-body-md">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-10 px-4 pt-6 border-t border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-primary">Admin User</p>
+<p class="text-xs text-on-surface-variant">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface/80 backdrop-blur-md flex justify-between items-center px-gutter z-40 border-b border-outline-variant/30">
+<div class="flex-1 flex items-center gap-4">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/60" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search by Parcel ID / Owner Name" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<img alt="Administrator Avatar" class="w-8 h-8 rounded-full ring-2 ring-primary-container/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcrNnxAid_RZsEWzfHfKfMhkL4faZx-KJmDFPxbgdAL6UdqUrCUW4tN3-v9voQDdIOigHrO4Qjd_K4pAdtaYzUPI0206PgN4nTG2OZCkE8m2kapTNoZYzB6nSDdlfaxMOj-MfCEpNCS2DGhI7duWYeA05UBq5yOrhr8cMFX19GUicoClWR06JT8zWnJOZICJYThONL6DfoH6CP7w6Sw-ETGaI3W_j7FhkDHNY4Uj3EE8uguc_V45VMbg"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] mt-16 p-gutter min-h-screen">
+<!-- KPI Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-gutter rounded-xl shadow-sm kpi-card-glow transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</div>
+<span class="flex items-center gap-1 text-secondary text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        +5%
+                    </span>
+</div>
+<h3 class="text-on-surface-variant text-label-md font-label-md mb-1">Total Registered Parcels</h3>
+<p class="text-headline-md font-headline-md text-primary">12,450</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-gutter rounded-xl shadow-sm kpi-card-glow transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+<span class="flex items-center gap-1 text-error text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span>
+                        -2%
+                    </span>
+</div>
+<h3 class="text-on-surface-variant text-label-md font-label-md mb-1">Pending Verifications</h3>
+<p class="text-headline-md font-headline-md text-primary">342</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-gutter rounded-xl shadow-sm kpi-card-glow transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/10 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+</div>
+<span class="flex items-center gap-1 text-secondary text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        +12%
+                    </span>
+</div>
+<h3 class="text-on-surface-variant text-label-md font-label-md mb-1">Disputes Resolved</h3>
+<p class="text-headline-md font-headline-md text-primary">1,085</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-gutter rounded-xl shadow-sm kpi-card-glow transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container/10 rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+</div>
+<span class="flex items-center gap-1 text-error text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        +1%
+                    </span>
+</div>
+<h3 class="text-on-surface-variant text-label-md font-label-md mb-1">Fraud Cases Flagged</h3>
+<p class="text-headline-md font-headline-md text-primary">24</p>
+</div>
+</div>
+<!-- Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-gutter">
+<!-- Area Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/20 p-gutter rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-body-lg font-headline-md text-primary">Land Transfers Processed Over Time</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant hover:bg-surface-variant transition-colors">1M</button>
+<button class="px-3 py-1 bg-primary text-on-primary rounded-md text-label-sm">6M</button>
+<button class="px-3 py-1 bg-surface-container rounded-md text-label-sm text-on-surface-variant hover:bg-surface-variant transition-colors">1Y</button>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-1 relative overflow-hidden">
+<!-- Placeholder for Area Chart with CSS gradients -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
+<div class="w-full h-full flex items-end justify-between gap-2 px-2 z-10">
+<div class="w-full bg-primary/20 h-[30%] rounded-t-sm transition-all hover:h-[35%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[45%] rounded-t-sm transition-all hover:h-[50%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[40%] rounded-t-sm transition-all hover:h-[45%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[55%] rounded-t-sm transition-all hover:h-[60%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[65%] rounded-t-sm transition-all hover:h-[70%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[60%] rounded-t-sm transition-all hover:h-[65%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[80%] rounded-t-sm transition-all hover:h-[85%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[75%] rounded-t-sm transition-all hover:h-[80%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[90%] rounded-t-sm transition-all hover:h-[95%] hover:bg-primary/40"></div>
+<div class="w-full bg-primary/20 h-[85%] rounded-t-sm transition-all hover:h-[90%] hover:bg-primary/40"></div>
+</div>
+</div>
+</div>
+<!-- Donut Chart -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-gutter rounded-xl shadow-sm">
+<h3 class="text-body-lg font-headline-md text-primary mb-6">Verification Status</h3>
+<div class="flex flex-col items-center justify-center">
+<!-- CSS Donut Placeholder -->
+<div class="relative w-48 h-48 rounded-full border-[16px] border-surface-container-high flex items-center justify-center mb-6">
+<div class="absolute inset-0 rounded-full border-[16px] border-secondary border-l-transparent border-b-transparent transform rotate-45"></div>
+<div class="text-center">
+<span class="text-headline-md font-headline-md text-primary">82%</span>
+<p class="text-label-sm text-on-surface-variant">Verified</p>
+</div>
+</div>
+<div class="w-full space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="text-body-sm text-on-surface-variant">Verified</span>
+</div>
+<span class="text-label-md font-label-md">612</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="text-body-sm text-on-surface-variant">Pending</span>
+</div>
+<span class="text-label-md font-label-md">124</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="text-body-sm text-on-surface-variant">Rejected</span>
+</div>
+<span class="text-label-md font-label-md">45</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-gutter">
+<!-- Audit Table -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/20 rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-gutter border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="text-body-lg font-headline-md text-primary">Recent Activity / Audit Trail</h3>
+<button class="text-primary text-label-md font-label-md flex items-center gap-1 hover:underline">
+                        Export CSV
+                        <span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-label-md text-on-surface-variant font-label-md uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Parcel ID</th>
+<th class="px-6 py-4">Owner</th>
+<th class="px-6 py-4">Action</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Blockchain Hash</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-md text-primary">#SL-2940</td>
+<td class="px-6 py-4 text-body-sm">Amara Okafor</td>
+<td class="px-6 py-4 text-body-sm">Title Transfer</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container text-xs font-bold uppercase">Success</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 font-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded border border-outline-variant/30 w-fit">
+                                        0x7f...3a2
+                                        <button class="material-symbols-outlined text-xs hover:text-primary" data-icon="content_copy">content_copy</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-md text-primary">#SL-1185</td>
+<td class="px-6 py-4 text-body-sm">Kofi Mensah</td>
+<td class="px-6 py-4 text-body-sm">Lien Registry</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-tertiary-container/20 text-on-tertiary-container text-xs font-bold uppercase">Pending</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 font-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded border border-outline-variant/30 w-fit">
+                                        0x5a...9e1
+                                        <button class="material-symbols-outlined text-xs hover:text-primary" data-icon="content_copy">content_copy</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4 font-label-md text-primary">#SL-4492</td>
+<td class="px-6 py-4 text-body-sm">Liam Patel</td>
+<td class="px-6 py-4 text-body-sm">Dispute Case</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-error-container/20 text-on-error-container text-xs font-bold uppercase">Escalated</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 font-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded border border-outline-variant/30 w-fit">
+                                        0xcc...f83
+                                        <button class="material-symbols-outlined text-xs hover:text-primary" data-icon="content_copy">content_copy</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Map Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+<div class="p-gutter border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-low/30">
+<h3 class="text-body-lg font-headline-md text-primary">GIS Parcel Monitor</h3>
+<span class="text-xs bg-secondary/10 text-secondary px-2 py-1 rounded-md font-bold uppercase">Live</span>
+</div>
+<div class="relative flex-1 min-h-[300px] bg-surface-dim">
+<div class="w-full h-full bg-cover bg-center" data-alt="A detailed, clean satellite-style digital map visualization of a suburban city grid with vibrant color-coded polygon overlays. Some land parcels are highlighted in lush forest green to indicate verified status, while others are bright amber for pending review or deep red for contested ownership. The lighting is bright and technical, with a sophisticated professional UI feel that emphasizes geographic precision and clarity in a modern light-mode dashboard style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4VOe1OW4cjfOls3ThmKSx8K5IHQtY3k9E3hlRlRSIKLHFVkSQWUpTS7dwGQd54-a9ImDaU9mEv7-jw8_RUm_2EDVmeta9PHKAzHokP_xlSHWSOhhHie2vCGRAdKHsuL_Coa-7DqckHf_sacyvXPt6sZ2rKDjaXoRYb5eCmBZvhgBB1y59fYGk6RJJTdezzIpBfr_xorpD7VhQpsLrr3Iq6SgjteGSgr3YKDQ7S1pX0HqAgI4fPkh8gA')"></div>
+<div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg shadow-lg space-y-2 border border-outline-variant/30">
+<div class="flex items-center gap-2 text-xs">
+<div class="w-3 h-3 bg-secondary rounded-sm"></div>
+<span>Verified</span>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<div class="w-3 h-3 bg-tertiary rounded-sm"></div>
+<span>Pending</span>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<div class="w-3 h-3 bg-error rounded-sm"></div>
+<span>Alert</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Panel -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 rounded-xl shadow-sm">
+<div class="p-gutter border-b border-outline-variant/30">
+<h3 class="text-body-lg font-headline-md text-primary">Smart Contract Activity</h3>
+</div>
+<div class="p-4 space-y-3">
+<!-- Action Item -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary/5 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="contract">contract</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">Automated Title Issuance</h4>
+<p class="text-body-sm text-on-surface-variant">Contract ID: SC_LAND_7721 - Parcel #SL-2940</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-label-md font-label-md text-primary">2 mins ago</p>
+<p class="text-xs text-on-surface-variant">Block #18,294,001</p>
+</div>
+<span class="px-3 py-1 bg-secondary text-on-secondary rounded-full text-xs font-bold">TITLE ISSUED</span>
+</div>
+</div>
+<!-- Action Item -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-tertiary/5 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">Lien Registry Execution</h4>
+<p class="text-body-sm text-on-surface-variant">Contract ID: SC_LIEN_2933 - Parcel #SL-1185</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-label-md font-label-md text-primary">15 mins ago</p>
+<p class="text-xs text-on-surface-variant">Block #18,293,982</p>
+</div>
+<span class="px-3 py-1 bg-tertiary text-on-tertiary rounded-full text-xs font-bold uppercase">Lien Added</span>
+</div>
+</div>
+<!-- Action Item -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-error/5 rounded-full flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">Governance Conflict Escalation</h4>
+<p class="text-body-sm text-on-surface-variant">Contract ID: SC_GOV_1092 - Parcel #SL-4492</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-label-md font-label-md text-primary">1 hour ago</p>
+<p class="text-xs text-on-surface-variant">Block #18,293,125</p>
+</div>
+<span class="px-3 py-1 bg-error text-on-error rounded-full text-xs font-bold uppercase">Dispute Escalated</span>
+</div>
+</div>
+</div>
+<div class="p-gutter border-t border-outline-variant/30 text-center">
+<button class="text-primary text-label-md font-bold hover:underline">View All Contract Events</button>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for table sorting and simple state visuals
+        document.addEventListener('DOMContentLoaded', () => {
+            const tableRows = document.querySelectorAll('tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('click', () => {
+                    row.classList.add('bg-primary-container/10');
+                    setTimeout(() => row.classList.remove('bg-primary-container/10'), 300);
+                });
+            });
+
+            // Smooth simple simulation for trend numbers
+            const kpiValues = document.querySelectorAll('.text-headline-md');
+            kpiValues.forEach(val => {
+                const finalVal = val.innerText;
+                if (!isNaN(finalVal.replace(/,/g, ''))) {
+                    // Simple count-up effect can be added here if desired
+                }
+            });
+        });
+    </script>
+</body></html>
