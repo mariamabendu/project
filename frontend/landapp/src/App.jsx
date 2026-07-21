@@ -24,22 +24,27 @@ export function useRouter() {
 function getPath() {
   const hash = window.location.hash
   if (!hash || hash === '#' || hash === '#/') return '/'
-  return hash.replace(/^#/, '') || '/'
+  // Strip leading # then strip query string — path only
+  const withoutHash = hash.replace(/^#/, '') || '/'
+  return withoutHash.split('?')[0] || '/'
 }
 
-// ── Protected route wrapper ───────────────────────────────────────────────────
+// ── Protected route wrapper (Ministry admin only) ────────────────────────────
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth()
   const { navigate } = useRouter()
 
+  // Check both AuthContext token AND raw localStorage token
+  // (owner login bypasses AuthContext state but writes the same key)
+  const hasToken = isAuthenticated || !!localStorage.getItem('dlvs_access')
+
   useEffect(() => {
-    if (!isAuthenticated) {
-      // Replace the current hash so the back-button doesn't loop
+    if (!hasToken) {
       window.location.replace('#/login')
     }
-  }, [isAuthenticated])
+  }, [hasToken])
 
-  if (!isAuthenticated) return null
+  if (!hasToken) return null
   return children
 }
 

@@ -15,10 +15,13 @@ const REFRESH_KEY = 'dlvs_refresh'
 
 export default function SellerDashboard() {
   const { navigate } = useRouter()
-  const [cert,    setCert]    = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error,   setError]   = useState(null)
-  const [copied,  setCopied]  = useState(false)
+  const [cert,         setCert]         = useState(null)
+  const [loading,      setLoading]      = useState(true)
+  const [error,        setError]        = useState(null)
+  const [copied,       setCopied]       = useState(false)
+  const [linkLoading,  setLinkLoading]  = useState(false)
+  const [linkError,    setLinkError]    = useState(null)
+  const [linkSuccess,  setLinkSuccess]  = useState(false)
 
   const user    = (() => { try { return JSON.parse(localStorage.getItem(USER_KEY)) } catch { return null } })()
   const token   = localStorage.getItem(ACCESS_KEY) || ''
@@ -61,6 +64,60 @@ export default function SellerDashboard() {
       '_Ministry of Lands — Digital Land Verification System_',
     ].join('\n')
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank')
+  }
+
+  // ── Link wallet — owner is already authenticated, just proves address ─────
+  const handleLinkWallet = async () => {
+    setLinkError(null)
+    if (!window.ethereum) {
+      setLinkError('MetaMask is not installed.')
+      return
+    }
+    setLinkLoading(true)
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' })
+      const address  = accounts[0].toLowerCase()
+
+      // Sign a simple proof-of-ownership message — no nonce endpoint needed,
+      // no isOfficer check — just proves the owner controls this address.
+      const message = [
+        'Link this wallet to my DLVS certificate account.',
+        `Parcel ID: ${parcelId}`,
+        `Address: ${address}`,
+        'This does not cost gas.',
+      ].join('\n')
+
+      const signature = await window.ethereum.request({
+        method: 'personal_sign',
+        params: [message, address],
+      })
+
+      const res = await fetch(`${API}/auth/owner/link-wallet/`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body:    JSON.stringify({ address, signature, nonce_message: message }),
+      })
+
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.detail || 'Wallet link failed.')
+
+      // Update stored token and profile
+      if (data.access) localStorage.setItem(ACCESS_KEY, data.access)
+      const profile = JSON.parse(localStorage.getItem(USER_KEY) || '{}')
+      localStorage.setItem(USER_KEY, JSON.stringify({ ...profile, wallet: address, authMethod: 'metamask' }))
+
+      // Refresh cert to show linked wallet
+      setLinkSuccess(true)
+      setCert(prev => prev ? { ...prev, wallet_address: address } : prev)
+    } catch (err) {
+      if (err?.code === 4001) {
+        setLinkError('Signature rejected in MetaMask.')
+      } else {
+        setLinkError(err.message || 'Wallet link failed.')
+      }
+    } finally {
+      setLinkLoading(false)
+    }
   }
 
   if (!token || !parcelId) {
@@ -155,14 +212,50 @@ export default function SellerDashboard() {
                 </div>
               </div>
             ) : (
-              <div className="p-4 bg-tertiary-container/10 border border-tertiary/20 rounded-xl flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+              <div className="rounded-xl border border-tertiary/20 overflow-hidden bg-tertiary-container/10">
+                <div className="px-4 py-3 flex items-center gap-3">
                   <span className="material-symbols-outlined text-tertiary">account_balance_wallet</span>
-                  <p className="text-sm text-on-surface-variant">No wallet linked yet</p>
+                  <p className="text-sm text-on-surface-variant flex-1">No wallet linked yet</p>
                 </div>
-                <button onClick={() => navigate('/login')} className="text-xs text-primary font-semibold hover:underline flex-shrink-0">
-                  Link wallet →
-                </button>
+
+                {/* Link error */}
+                {linkError && (
+                  <div className="mx-4 mb-3 p-3 bg-error-container/20 border border-error/30 rounded-lg">
+                    <p className="text-xs text-on-error-container">{linkError}</p>
+                  </div>
+                )}
+
+                {/* Success */}
+                {linkSuccess && (
+                  <div className="mx-4 mb-3 p-3 bg-secondary-container/20 border border-secondary/30 rounded-lg">
+                    <p className="text-xs text-on-secondary-container">✅ Wallet linked! You can now sign in with MetaMask.</p>
+                  </div>
+                )}
+
+                <div className="px-4 pb-4">
+                  <button
+                    onClick={handleLinkWallet}
+                    disabled={linkLoading}
+                    className="w-full flex items-center justify-center gap-2 bg-[#f6851b] hover:bg-[#e2761b] text-white py-3 rounded-xl text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-60"
+                  >
+                    {linkLoading ? (
+                      <><span className="material-symbols-outlined animate-spin text-base">refresh</span>Connecting…</>
+                    ) : (
+                      <>
+                        <svg width="18" height="18" viewBox="0 0 318.6 318.6" fill="none" aria-hidden="true">
+                          <polygon fill="#E2761B" stroke="#E2761B" strokeLinecap="round" strokeLinejoin="round" points="274.1,35.5 174.6,109.4 193,65.8"/>
+                          <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="44.4,35.5 143.1,110.1 125.6,65.8"/>
+                          <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 140.6,230.9 111.4,208.1"/>
+                          <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="177.9,230.9 211.8,247.4 207.1,208.1"/>
+                        </svg>
+                        Link my MetaMask wallet
+                      </>
+                    )}
+                  </button>
+                  <p className="text-xs text-on-surface-variant/60 text-center mt-2">
+                    Proves you control this wallet — no gas, no transaction
+                  </p>
+                </div>
               </div>
             )}
 
@@ -187,12 +280,18 @@ export default function SellerDashboard() {
               </button>
             </div>
 
-            {/* Verify yourself */}
-            <button onClick={() => navigate(`/verify?parcel_id=${cert.parcel_id}`)}
-              className="w-full flex items-center justify-center gap-2 text-secondary text-sm font-semibold hover:underline py-2">
-              <span className="material-symbols-outlined text-sm">fact_check</span>
-              Verify my certificate
-            </button>
+            {/* Verify yourself — only shown after wallet is linked */}
+            {cert.wallet_address && (
+              <button
+                onClick={() => {
+                  window.location.hash = `/verify?parcel_id=${cert.parcel_id}`
+                }}
+                className="w-full flex items-center justify-center gap-2 text-secondary text-sm font-semibold hover:underline py-2"
+              >
+                <span className="material-symbols-outlined text-sm">fact_check</span>
+                Verify my certificate
+              </button>
+            )}
 
           </div>
         )}

@@ -140,7 +140,7 @@ export default function VerifyPage() {
             Check a land certificate against the Ministry ledger
           </h1>
           <p className="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto">
-            Abel receives Abass&apos;s paper certificate — but paper can be forged. Upload the document here.
+            Bendu receives Abass&apos;s certificate — but paper can be forged. Upload the document here.
             DLVS hashes it and compares the fingerprint to what the Ministry anchored when the title was registered.
             <strong className="text-primary font-medium"> No match means walk away.</strong>
           </p>
@@ -309,9 +309,9 @@ export default function VerifyPage() {
                         View original certificate on IPFS
                       </a>
                     )}
-                    <p className="text-body-sm text-on-surface-variant">
-                      Next step: proceed with sale terms via smart contract escrow once legal due diligence is complete.
-                    </p>
+            <p className="text-body-sm text-on-surface-variant">
+              Next step: proceed with sale terms via smart contract escrow once legal due diligence is complete.
+            </p>
                   </div>
                 )}
                 {!result.verified && result.status === 'mismatch' && (
@@ -328,7 +328,7 @@ export default function VerifyPage() {
         <section className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
             { phase: 'Phase 1', who: 'Ministry (Admin)', desc: 'When Abass receives his official certificate, the Ministry anchors a fingerprint on the ledger — not the document itself.' },
-            { phase: 'Phase 2', who: 'Buyer (You)', desc: 'Before paying the seller, upload their certificate here. A match proves the paper hasn\'t been tampered with.' },
+            { phase: 'Phase 2', who: 'Buyer (Bendu)', desc: 'Before paying the seller, upload their certificate here. A match proves the paper hasn\'t been tampered with.' },
           ].map(({ phase, who, desc }) => (
             <div key={phase} className="p-5 rounded-xl bg-surface-container-low border border-outline-variant/20">
               <p className="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-1">{phase}</p>

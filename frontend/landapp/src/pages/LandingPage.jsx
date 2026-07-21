@@ -1,11 +1,22 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from '../App'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 
+const API = 'http://localhost:8000/api'
+
 export default function LandingPage() {
   const { navigate } = useRouter()
   const sectionsRef = useRef([])
+  const [stats, setStats] = useState(null)
+
+  // Fetch live stats for hero panel
+  useEffect(() => {
+    fetch(`${API}/parcels/stats/`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data) setStats(data) })
+      .catch(() => {})
+  }, [])
 
   // Scroll reveal
   useEffect(() => {
@@ -51,7 +62,7 @@ export default function LandingPage() {
               </h1>
               <p className="text-body-lg font-body-lg text-on-surface-variant max-w-xl">
                 The Ministry of Lands still issues official certificates. DLVS adds a tamper-proof fingerprint on top —
-                so buyers like Abel can prove Abass&apos;s paper hasn&apos;t been forged before any money changes hands.
+                so buyers like Bendu can prove Abass&apos;s paper hasn&apos;t been forged before any money changes hands.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
@@ -82,13 +93,13 @@ export default function LandingPage() {
                   </span>
                 </div>
 
-                {/* Stats grid */}
+                {/* Stats grid — live from API */}
                 <div className="grid grid-cols-2 gap-px bg-outline-variant/20">
                   {[
-                    { icon: 'fingerprint',    value: '12,480', label: 'Fingerprints Anchored',  color: 'text-primary' },
-                    { icon: 'task_alt',        value: '11,902', label: 'Verified Certificates',  color: 'text-secondary' },
-                    { icon: 'report_problem',  value: '38',     label: 'Mismatch Flags',          color: 'text-error' },
-                    { icon: 'gavel',           value: '14',     label: 'Open Disputes',           color: 'text-tertiary' },
+                    { icon: 'fingerprint',   value: stats ? stats.total_parcels.toLocaleString() : '—',                                                    label: 'Fingerprints Anchored',  color: 'text-primary' },
+                    { icon: 'task_alt',       value: stats ? (stats.by_status?.verified ?? 0).toLocaleString() : '—',                                      label: 'Verified Certificates',  color: 'text-secondary' },
+                    { icon: 'report_problem', value: stats ? (stats.fraud_flagged ?? 0).toLocaleString() : '—',                                            label: 'Mismatch Flags',          color: 'text-error' },
+                    { icon: 'gavel',          value: stats ? (stats.open_disputes ?? 0).toLocaleString() : '—',                                             label: 'Open Disputes',           color: 'text-tertiary' },
                   ].map(({ icon, value, label, color }) => (
                     <div key={label} className="bg-surface-container-lowest p-5 flex flex-col gap-2">
                       <span className={`material-symbols-outlined ${color}`}>{icon}</span>
@@ -127,8 +138,8 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               { icon: 'content_copy', color: 'text-error', border: 'hover:border-error', title: 'Forged Certificates', desc: 'Sellers can alter or photocopy titles — paper alone is not proof of authenticity.' },
-              { icon: 'payments', color: 'text-primary', border: 'hover:border-primary', title: 'Paying Before Verifying', desc: 'Buyers lose money when they trust a document that was never registered by the Ministry.' },
-              { icon: 'visibility_off', color: 'text-secondary', border: 'hover:border-secondary', title: 'No Public Check', desc: 'There is no simple way for Abel to confirm Abass\'s certificate matches the official record.' },
+              { icon: 'payments', color: 'text-primary', border: 'hover:border-primary', title: 'Paying Before Verifying', desc: 'Buyers like Bendu lose money when they trust a document that was never registered by the Ministry.' },
+              { icon: 'visibility_off', color: 'text-secondary', border: 'hover:border-secondary', title: 'No Public Check', desc: 'There is no simple way for Bendu to confirm Abass\'s certificate matches the official record.' },
               { icon: 'cloud_off', color: 'text-error', border: 'hover:border-error', title: 'Data Loss', desc: 'Paper records are vulnerable to fire, water damage, and physical theft.' },
               { icon: 'balance', color: 'text-primary', border: 'hover:border-primary', title: 'Land Disputes', desc: 'Unclear ownership claims clog courts and stall economic development.' },
               { icon: 'person_off', color: 'text-secondary', border: 'hover:border-secondary', title: 'Exclusion', desc: 'Marginalized groups frequently lose rights due to lack of formal registration.' },
@@ -152,9 +163,9 @@ export default function LandingPage() {
             <div className="relative custom-timeline space-y-12">
               {[
                 { step: '1', color: 'bg-primary text-on-primary', title: 'Ministry Anchors the Certificate (Phase 1)', desc: 'When Abass receives his official land certificate, the Ministry uploads a cryptographic fingerprint — not the PDF — tied to his identity and parcel ID.', border: 'border-outline-variant' },
-                { step: '2', color: 'bg-primary text-on-primary', title: 'Seller Shares the Paper Certificate', desc: 'Abass wants to sell to Abel and hands over the physical or scanned certificate as usual.', border: 'border-outline-variant' },
-                { step: '3', color: 'bg-primary text-on-primary', title: 'Buyer Verifies Before Paying (Phase 2)', desc: 'Abel uploads the document to DLVS. The system hashes it and compares to the Ministry record on the ledger.', border: 'border-outline-variant' },
-                { step: '4', color: 'bg-secondary text-on-secondary', title: 'Match → Safe to Proceed', desc: 'Fingerprint match means the certificate is authentic. Mismatch → flagged — walk away before losing money. Transfer terms can then execute via smart contract.', border: 'border-secondary/20 border-2', verified: true },
+                { step: '2', color: 'bg-primary text-on-primary', title: 'Seller Shares the Certificate', desc: 'Abass wants to sell to Bendu and shares the certificate via the DLVS portal — which generates a verification link sent directly to Bendu.', border: 'border-outline-variant' },
+                { step: '3', color: 'bg-primary text-on-primary', title: 'Buyer Verifies Before Paying (Phase 2)', desc: 'Bendu uploads the document to DLVS. The system hashes it and compares to the Ministry record on the ledger.', border: 'border-outline-variant' },
+                { step: '4', color: 'bg-secondary text-on-secondary', title: 'Match → Safe to Proceed', desc: 'Fingerprint match means the certificate is authentic. Mismatch → flagged — Bendu walks away before losing money. Transfer terms can then execute via smart contract.', border: 'border-secondary/20 border-2', verified: true },
               ].map(({ step, color, title, desc, border, verified }) => (
                 <div key={step} className="relative pl-14 group">
                   <div className={`absolute left-0 top-0 w-10 h-10 rounded-full ${color} flex items-center justify-center font-bold z-10 group-hover:scale-110 transition-transform`}>
@@ -208,14 +219,14 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 {
-                  icon: 'person', title: 'For Buyers (Abel)',
+                  icon: 'person', title: 'For Buyers (Bendu)',
                   items: ['Upload seller\'s certificate before paying', 'Instant match / mismatch result', 'Walk away if document is forged'],
                   accent: 'border-primary/20 hover:border-primary/40',
                   iconBg: 'bg-primary-container text-primary',
                 },
                 {
                   icon: 'architecture', title: 'For Sellers (Abass)', featured: true,
-                  items: ['Share your Ministry certificate as usual', 'Fingerprint already anchored by Ministry', 'Faster, trusted transfers after verification'],
+                  items: ['Share your Ministry certificate via the portal', 'Fingerprint already anchored by Ministry', 'Faster, trusted transfers after verification'],
                   accent: 'border-secondary/30 hover:border-secondary/60',
                   iconBg: 'bg-secondary-container text-on-secondary-container',
                 },

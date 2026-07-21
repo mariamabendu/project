@@ -44,7 +44,8 @@ export function AuthProvider({ children }) {
   const [authError,   setAuthError]   = useState(null)
   const [authLoading, setAuthLoading] = useState(false)
 
-  const isAuthenticated = isTokenValid(accessToken)
+  /** True when we have a non-expired access token — checks both state and localStorage. */
+  const isAuthenticated = isTokenValid(accessToken) || isTokenValid(localStorage.getItem(ACCESS_KEY))
 
   // ── Internal helper ───────────────────────────────────────────────────────
 

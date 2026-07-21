@@ -151,14 +151,8 @@ export default function LoginPage() {
         isOwner:     true,
       }))
 
-      // First login → connect wallet, else go straight to dashboard
-      if (data.needs_wallet) {
-        // Carry state via sessionStorage so OwnerLoginPage can handle the wallet step
-        sessionStorage.setItem('dlvs_owner_pending_wallet', JSON.stringify(data))
-        navigate('/owner-login?step=connect-wallet')
-      } else {
-        navigate('/seller')
-      }
+      // Always go to seller dashboard — wallet connect is optional there
+      navigate('/seller')
     } catch (err) {
       setError(err.message)
     } finally {
