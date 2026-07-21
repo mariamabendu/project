@@ -1,15 +1,11 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useRouter } from '../App'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
 
 export default function LandingPage() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const { navigate } = useRouter()
   const sectionsRef = useRef([])
-
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen)
-    document.body.style.overflow = menuOpen ? 'auto' : 'hidden'
-  }
 
   // Scroll reveal
   useEffect(() => {
@@ -39,85 +35,7 @@ export default function LandingPage() {
 
   return (
     <div className="bg-surface-bright text-on-surface selection:bg-secondary-fixed-dim selection:text-on-secondary-fixed min-h-screen">
-      {/* ── Top App Bar ── */}
-      <header className="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-sm">
-        <div className="flex justify-between items-center px-4 md:px-10 py-4 max-w-[1280px] mx-auto">
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="DLVS Logo" className="w-10 h-10 object-contain rounded-full" />
-            <span className="text-headline-md font-headline-md font-bold text-primary">DLVS</span>
-          </div>
-          <nav className="hidden md:flex items-center gap-6">
-            <a href="#how-it-works" className="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors">How it Works</a>
-            <a href="#features" className="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors">Features</a>
-            <a href="#stakeholders" className="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors">Stakeholders</a>
-          </nav>
-          <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={() => navigate('/login')}
-              className="border border-outline text-primary px-5 py-2 rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-all"
-            >
-              Ministry Portal
-            </button>
-            <button
-              onClick={() => navigate('/verify')}
-              className="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform"
-            >
-              Verify a Certificate
-            </button>
-          </div>
-          <button className="md:hidden text-primary" onClick={toggleMenu}>
-            <span className="material-symbols-outlined">menu</span>
-          </button>
-        </div>
-      </header>
-
-      {/* ── Mobile Drawer ── */}
-      {menuOpen && (
-        <div className="fixed inset-0 bg-black/40 z-[60]" onClick={toggleMenu} />
-      )}
-      <nav className={`fixed left-0 top-0 h-full w-[280px] bg-surface z-[70] transition-transform duration-300 p-6 shadow-lg ${menuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="flex justify-between items-center mb-10">
-          <span className="font-headline-md text-headline-md font-bold text-primary">DLVS Menu</span>
-          <button onClick={toggleMenu}><span className="material-symbols-outlined">close</span></button>
-        </div>
-        <div className="flex flex-col gap-4">
-          {[
-            { icon: 'home', label: 'Home', active: true },
-            { icon: 'account_tree', label: 'How it Works' },
-            { icon: 'gavel', label: 'For Government' },
-            { icon: 'groups', label: 'For Citizens' },
-            { icon: 'contact_support', label: 'Contact' },
-          ].map(({ icon, label, active }) => (
-            <a
-              key={label}
-              href="#"
-              onClick={toggleMenu}
-              className={`flex items-center gap-4 p-4 rounded-full font-label-md text-label-md transition-all ${
-                active
-                  ? 'bg-secondary-container text-on-secondary-container'
-                  : 'text-on-surface-variant hover:bg-surface-container-high'
-              }`}
-            >
-              <span className="material-symbols-outlined">{icon}</span>
-              {label}
-            </a>
-          ))}
-          <button
-            onClick={() => { toggleMenu(); navigate('/verify') }}
-            className="flex items-center gap-4 p-4 rounded-full font-label-md text-label-md bg-primary text-on-primary mt-4"
-          >
-            <span className="material-symbols-outlined">fact_check</span>
-            Verify a Certificate
-          </button>
-          <button
-            onClick={() => { toggleMenu(); navigate('/login') }}
-            className="flex items-center gap-4 p-4 rounded-full font-label-md text-label-md border border-outline text-primary"
-          >
-            <span className="material-symbols-outlined">admin_panel_settings</span>
-            Ministry Portal
-          </button>
-        </div>
-      </nav>
+      <Header transparent />
 
       <main className="pt-20">
         {/* ── Hero Section ── */}
@@ -150,36 +68,48 @@ export default function LandingPage() {
                 </a>
               </div>
             </div>
+            {/* Hero right — trust indicators panel */}
             <div className="relative group">
-              <div className="absolute -inset-4 bg-secondary-fixed/20 rounded-3xl blur-3xl opacity-50 group-hover:opacity-70 transition-opacity" />
-              <div className="relative rounded-2xl w-full overflow-hidden border border-outline-variant shadow-2xl bg-primary-container">
-                <div className="w-full h-72 md:h-96 flex items-center justify-center flex-col gap-6 p-8">
-                  {/* Decorative blockchain grid illustration */}
-                  <div className="grid grid-cols-4 gap-3">
-                    {Array.from({ length: 16 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className={`w-12 h-12 rounded-lg flex items-center justify-center text-xs font-mono transition-all ${
-                          i % 5 === 0
-                            ? 'bg-secondary text-on-secondary'
-                            : i % 3 === 0
-                            ? 'bg-secondary-fixed/40 text-primary'
-                            : 'bg-white/10 text-primary-fixed/60'
-                        }`}
-                      >
-                        {i % 5 === 0 ? (
-                          <span className="material-symbols-outlined text-sm">verified</span>
-                        ) : i % 3 === 0 ? (
-                          <span className="material-symbols-outlined text-sm">token</span>
-                        ) : (
-                          <span className="material-symbols-outlined text-sm">lock</span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-primary-fixed/80 font-label-sm text-label-sm text-center">
-                    Certificate fingerprint ↔ Ledger match
+              <div className="absolute -inset-4 bg-secondary-fixed/20 rounded-3xl blur-3xl opacity-40 group-hover:opacity-60 transition-opacity" />
+              <div className="relative rounded-2xl w-full border border-outline-variant shadow-xl bg-surface-container-lowest overflow-hidden">
+                {/* Top banner */}
+                <div className="bg-primary px-6 py-4 flex items-center gap-3">
+                  <span className="material-symbols-outlined text-on-primary">verified_user</span>
+                  <span className="text-label-md font-label-md text-on-primary tracking-wide">Ministry Ledger — Live Status</span>
+                  <span className="ml-auto flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+                    <span className="text-label-sm font-label-sm text-on-primary/70">Active</span>
+                  </span>
+                </div>
+
+                {/* Stats grid */}
+                <div className="grid grid-cols-2 gap-px bg-outline-variant/20">
+                  {[
+                    { icon: 'fingerprint',    value: '12,480', label: 'Fingerprints Anchored',  color: 'text-primary' },
+                    { icon: 'task_alt',        value: '11,902', label: 'Verified Certificates',  color: 'text-secondary' },
+                    { icon: 'report_problem',  value: '38',     label: 'Mismatch Flags',          color: 'text-error' },
+                    { icon: 'gavel',           value: '14',     label: 'Open Disputes',           color: 'text-tertiary' },
+                  ].map(({ icon, value, label, color }) => (
+                    <div key={label} className="bg-surface-container-lowest p-5 flex flex-col gap-2">
+                      <span className={`material-symbols-outlined ${color}`}>{icon}</span>
+                      <p className={`text-headline-md font-headline-md ${color}`}>{value}</p>
+                      <p className="text-label-sm font-label-sm text-on-surface-variant">{label}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA row */}
+                <div className="px-6 py-4 bg-surface-container-low flex items-center justify-between gap-4">
+                  <p className="text-body-sm font-body-sm text-on-surface-variant">
+                    Upload a certificate to check it against this ledger
                   </p>
+                  <button
+                    onClick={() => navigate('/verify')}
+                    className="flex-shrink-0 bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:shadow-md active:scale-95 transition-all"
+                  >
+                    <span className="material-symbols-outlined text-sm">fact_check</span>
+                    Verify
+                  </button>
                 </div>
               </div>
             </div>
@@ -267,33 +197,54 @@ export default function LandingPage() {
         </section>
 
         {/* ── Stakeholders Section ── */}
-        <section id="stakeholders" ref={addRef} className="bg-primary py-24 text-on-primary">
+        <section id="stakeholders" ref={addRef} className="bg-surface-container-low py-24">
           <div className="px-4 md:px-10 max-w-[1280px] mx-auto">
-            <h2 className="text-headline-lg font-headline-lg text-center mb-16">Built for Every Stakeholder</h2>
+            <div className="text-center mb-16">
+              <span className="font-label-md text-label-md text-secondary font-bold tracking-widest uppercase mb-4 block">
+                Who it serves
+              </span>
+              <h2 className="text-headline-lg font-headline-lg text-primary">Built for Every Stakeholder</h2>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 {
                   icon: 'person', title: 'For Buyers (Abel)',
                   items: ['Upload seller\'s certificate before paying', 'Instant match / mismatch result', 'Walk away if document is forged'],
+                  accent: 'border-primary/20 hover:border-primary/40',
+                  iconBg: 'bg-primary-container text-primary',
                 },
                 {
                   icon: 'architecture', title: 'For Sellers (Abass)', featured: true,
                   items: ['Share your Ministry certificate as usual', 'Fingerprint already anchored by Ministry', 'Faster, trusted transfers after verification'],
+                  accent: 'border-secondary/30 hover:border-secondary/60',
+                  iconBg: 'bg-secondary-container text-on-secondary-container',
                 },
                 {
                   icon: 'account_balance', title: 'For Ministry Officials',
                   items: ['Anchor certificate fingerprints (Phase 1)', 'Issue physical titles as today', 'Monitor fraud flags and audit trail'],
+                  accent: 'border-tertiary/20 hover:border-tertiary/40',
+                  iconBg: 'bg-tertiary-container text-on-tertiary-container',
                 },
-              ].map(({ icon, title, items, featured }) => (
-                <div key={title} className={`glass-panel p-8 rounded-3xl border border-white/10 flex flex-col items-center text-center ${featured ? 'scale-105 shadow-2xl relative z-10' : ''}`}>
-                  <div className="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-6">
-                    <span className="material-symbols-outlined text-on-secondary-container text-3xl">{icon}</span>
+              ].map(({ icon, title, items, featured, accent, iconBg }) => (
+                <div
+                  key={title}
+                  className={`bg-surface-container-lowest p-8 rounded-2xl border ${accent} flex flex-col items-center text-center transition-all ${
+                    featured ? 'shadow-xl ring-2 ring-secondary/20 relative -translate-y-2' : 'shadow-sm'
+                  }`}
+                >
+                  {featured && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-secondary text-on-secondary text-label-sm font-label-sm px-3 py-1 rounded-full">
+                      Most Common
+                    </span>
+                  )}
+                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 ${iconBg}`}>
+                    <span className="material-symbols-outlined text-3xl">{icon}</span>
                   </div>
                   <h3 className="text-headline-md font-headline-md mb-4 text-primary">{title}</h3>
-                  <ul className="text-body-sm font-body-sm text-on-surface-variant space-y-3">
+                  <ul className="text-body-sm font-body-sm text-on-surface-variant space-y-3 text-left w-full">
                     {items.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                        <span className="material-symbols-outlined text-secondary text-sm mt-0.5 flex-shrink-0">check_circle</span>
                         {item}
                       </li>
                     ))}
@@ -305,39 +256,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* ── Footer ── */}
-      <footer className="bg-surface-container-highest border-t border-outline-variant mt-0">
-        <div className="flex flex-col md:flex-row justify-between items-center px-4 md:px-10 py-12 gap-8 max-w-[1280px] mx-auto">
-          <div className="flex flex-col gap-4 text-center md:text-left">
-            <div className="flex items-center gap-3 justify-center md:justify-start">
-              <img src="/logo.png" alt="DLVS Logo" className="w-8 h-8 object-contain rounded-full" />
-              <span className="font-label-md text-label-md font-bold text-primary">DLVS</span>
-            </div>
-            <p className="text-body-sm font-body-sm text-on-surface-variant max-w-xs">
-              A verification layer on top of the Ministry of Lands — proving certificates haven&apos;t been tampered with.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-x-12 gap-y-4">
-            {['Privacy Policy', 'Terms of Service', 'Blockchain Explorer', 'Node Status'].map((link) => (
-              <a key={link} href="#" className="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors">
-                {link}
-              </a>
-            ))}
-          </div>
-          <div className="text-center md:text-right border-t md:border-t-0 border-outline-variant pt-8 md:pt-0 w-full md:w-auto">
-            <p className="text-body-sm font-body-sm text-on-surface-variant">
-              Digital Land Verification System
-            </p>
-            <div className="mt-4 flex gap-4 justify-center md:justify-end">
-              {['share', 'mail'].map((icon) => (
-                <span key={icon} className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center cursor-pointer hover:bg-primary hover:text-on-primary transition-all">
-                  <span className="material-symbols-outlined text-sm">{icon}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

@@ -6,6 +6,18 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load .env file if present
+import os
+from pathlib import Path as _Path
+_env_file = _Path(__file__).resolve().parent.parent / '.env'
+if _env_file.exists():
+    with open(_env_file) as _f:
+        for _line in _f:
+            _line = _line.strip()
+            if _line and not _line.startswith('#') and '=' in _line:
+                _k, _v = _line.split('=', 1)
+                os.environ.setdefault(_k.strip(), _v.strip())
+
 # ── Security ─────────────────────────────────────────────────────────────────
 # NOTE: Change this before deploying to production and load from env vars.
 SECRET_KEY = "django-insecure-3h77l-yc$15vm-exq9dnag%^449oj^n93tj@*ubsu_yt&8*iyc"
@@ -146,3 +158,27 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
 ]
 CORS_ALLOW_CREDENTIALS = True
+
+# ── Email (Gmail SMTP) ────────────────────────────────────────────────────────
+import os
+
+EMAIL_BACKEND      = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST         = 'smtp.gmail.com'
+EMAIL_PORT         = 587
+EMAIL_USE_TLS      = True
+EMAIL_HOST_USER    = os.environ.get('GMAIL_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('GMAIL_APP_PASSWORD', '')
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# ── Pinata (server-side — used when backend pins files) ───────────────────────
+PINATA_JWT     = os.environ.get('PINATA_JWT', '')
+PINATA_GATEWAY = os.environ.get('PINATA_GATEWAY', 'magenta-active-wildebeest-718.mypinata.cloud')
+
+# ── Frontend base URL (used in email links) ───────────────────────────────────
+FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://localhost:5173')
+
+# ── Blockchain / Contract ─────────────────────────────────────────────────────
+# Used by wallet_verify to check on-chain isOfficer() before granting admin JWT
+HARDHAT_RPC_URL       = os.environ.get('HARDHAT_RPC_URL', 'http://127.0.0.1:8545')
+LAND_REGISTRY_ADDRESS = os.environ.get('LAND_REGISTRY_ADDRESS', '')
+

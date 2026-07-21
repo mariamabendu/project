@@ -1,0 +1,22 @@
+const { viem } = await network.connect();
+const publicClient = await viem.getPublicClient();
+const registry = await viem.getContractAt(
+  "LandRegistry",
+  "0x0165878a594ca255338adfa4d48449f69242eb8f"
+);
+
+await registry.read.officers(["0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"]);
+
+
+
+C:\Users\Sam Jr\Documents\GitHub\project\chain>npx hardhat console --network localhost
+> const { viem } = await network.connect();
+undefined
+> const registry = await viem.getContractAt(
+|   "LandRegistry",
+|   "0x0165878A594ca255338adfa4d48449f69242Eb8F"
+| );
+undefined
+> await registry.read.isOfficer(["0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"]);
+true
+>

@@ -1,6 +1,7 @@
-import { useState, useRef } from 'react'
-import { useRouter } from '../App'
+import { useState, useRef, useEffect } from 'react'
 import { hashFile } from '../utils/hashFile'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
 
 const API = 'http://localhost:8000/api'
 
@@ -31,17 +32,38 @@ const RESULT_STYLE = {
   },
 }
 
+/** Parse query params from the hash portion: /#/verify?parcel_id=SL-2940 */
+function getHashParams() {
+  const hash = window.location.hash  // e.g. "#/verify?parcel_id=SL-2940"
+  const qIndex = hash.indexOf('?')
+  if (qIndex === -1) return {}
+  return Object.fromEntries(new URLSearchParams(hash.slice(qIndex + 1)))
+}
+
 export default function VerifyPage() {
-  const { navigate } = useRouter()
   const fileInputRef = useRef(null)
 
-  const [parcelId, setParcelId] = useState('')
-  const [file, setFile] = useState(null)
-  const [dragOver, setDragOver] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [result, setResult] = useState(null)
-  const [computedHash, setComputedHash] = useState(null)
+  // Pre-fill parcel ID from URL ?parcel_id= param (set by the email link)
+  const [parcelId,      setParcelId]      = useState(() => getHashParams().parcel_id || '')
+  const [file,          setFile]          = useState(null)
+  const [dragOver,      setDragOver]      = useState(false)
+  const [loading,       setLoading]       = useState(false)
+  const [error,         setError]         = useState(null)
+  const [result,        setResult]        = useState(null)
+  const [computedHash,  setComputedHash]  = useState(null)
+  const [publicMeta,    setPublicMeta]    = useState(null)  // pre-loaded from /public/
+
+  // When parcel_id is in the URL, fetch the public metadata so the page
+  // shows the location + status before the buyer even uploads the file
+  useEffect(() => {
+    const pid = getHashParams().parcel_id
+    if (!pid) return
+    setParcelId(pid)
+    fetch(`${API}/certificates/${encodeURIComponent(pid)}/public/`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data) setPublicMeta(data) })
+      .catch(() => {})
+  }, [])
 
   const acceptFile = (f) => {
     if (!f) return
@@ -101,26 +123,15 @@ export default function VerifyPage() {
   const style = result ? (RESULT_STYLE[result.status] ?? RESULT_STYLE.mismatch) : null
 
   return (
-    <div className="min-h-screen bg-surface-bright text-on-surface">
-      {/* Header */}
-      <header className="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-md shadow-sm border-b border-outline-variant/30">
-        <div className="flex justify-between items-center px-4 md:px-10 py-4 max-w-[1280px] mx-auto">
-          <button onClick={() => navigate('/')} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <img src="/logo.png" alt="DLVS Logo" className="w-9 h-9 object-contain rounded-full" />
-            <span className="text-headline-md font-headline-md font-bold text-primary">DLVS</span>
-          </button>
-          <button
-            onClick={() => navigate('/login')}
-            className="border border-outline text-primary px-5 py-2 rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-all"
-          >
-            Ministry Portal
-          </button>
-        </div>
-      </header>
+    <div className="min-h-screen bg-surface-bright text-on-surface flex flex-col">
+      <Header />
 
-      <main className="pt-24 pb-16 px-4 md:px-10 max-w-3xl mx-auto">
+      <main className="pt-24 pb-16 px-4 md:px-10 max-w-3xl mx-auto w-full flex-1">
         {/* Intro */}
         <div className="mb-10 text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-container mb-5 overflow-hidden">
+            <img src="/logo.png" alt="DLVS Logo" className="w-14 h-14 object-contain" />
+          </div>
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-container/30 text-on-tertiary-container text-label-sm font-label-sm uppercase tracking-widest mb-4">
             <span className="material-symbols-outlined text-sm">shield</span>
             Verify before you buy
@@ -134,6 +145,22 @@ export default function VerifyPage() {
             <strong className="text-primary font-medium"> No match means walk away.</strong>
           </p>
         </div>
+
+        {/* Pre-loaded parcel info from email link */}
+        {publicMeta && !result && (
+          <div className="mb-6 p-4 bg-primary-container/10 border border-primary-container/30 rounded-xl flex items-start gap-3">
+            <span className="material-symbols-outlined text-primary mt-0.5">location_on</span>
+            <div>
+              <p className="text-sm font-bold text-primary">Parcel {publicMeta.parcel_id}</p>
+              <p className="text-sm text-on-surface-variant">{publicMeta.location}</p>
+              <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
+                publicMeta.status === 'verified' ? 'bg-secondary-container/30 text-on-secondary-container'
+                : publicMeta.status === 'disputed' ? 'bg-error-container/30 text-on-error-container'
+                : 'bg-tertiary-container/30 text-on-tertiary-container'
+              }`}>{publicMeta.status}</span>
+            </div>
+          </div>
+        )}
 
         {/* Upload form */}
         <form onSubmit={handleVerify} className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-sm p-6 md:p-8 space-y-6">
@@ -270,9 +297,22 @@ export default function VerifyPage() {
                 )}
 
                 {result.verified && (
-                  <p className="mt-4 text-body-sm text-on-surface-variant">
-                    Next step: proceed with sale terms via smart contract escrow once legal due diligence is complete.
-                  </p>
+                  <div className="mt-4 space-y-2">
+                    {result.ipfs_cid && (
+                      <a
+                        href={`https://${import.meta.env.VITE_PINATA_GATEWAY || 'gateway.pinata.cloud'}/ipfs/${result.ipfs_cid}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-body-sm text-secondary hover:underline"
+                      >
+                        <span className="material-symbols-outlined text-sm">open_in_new</span>
+                        View original certificate on IPFS
+                      </a>
+                    )}
+                    <p className="text-body-sm text-on-surface-variant">
+                      Next step: proceed with sale terms via smart contract escrow once legal due diligence is complete.
+                    </p>
+                  </div>
                 )}
                 {!result.verified && result.status === 'mismatch' && (
                   <p className="mt-4 text-body-sm text-error font-medium">
@@ -298,6 +338,8 @@ export default function VerifyPage() {
           ))}
         </section>
       </main>
+
+      <Footer />
     </div>
   )
 }

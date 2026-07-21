@@ -209,6 +209,9 @@ def verify_document(request):
             'parcel_status': parcel.status,
             'registered_at': parcel.registered_at,
             'ledger_hash': parcel.blockchain_hash,
+            'ipfs_cid': parcel.ipfs_cid,
+            'ipfs_url': parcel.ipfs_url,
+            'chain_tx_hash': parcel.chain_tx_hash,
         })
 
     return Response({

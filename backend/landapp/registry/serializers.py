@@ -25,7 +25,6 @@ class DisputeSerializer(serializers.ModelSerializer):
 
 
 class SmartContractEventSerializer(serializers.ModelSerializer):
-    # Human-readable event type label
     event_type_display = serializers.CharField(source='get_event_type_display', read_only=True)
 
     class Meta:
@@ -39,22 +38,33 @@ class SmartContractEventSerializer(serializers.ModelSerializer):
 
 
 class LandParcelSerializer(serializers.ModelSerializer):
-    """Full parcel serializer — includes nested summaries of related records."""
-    verifications = VerificationSerializer(many=True, read_only=True)
-    disputes = DisputeSerializer(many=True, read_only=True)
-    contract_events = SmartContractEventSerializer(many=True, read_only=True)
-    status_display = serializers.CharField(source='get_status_display', read_only=True)
+    """Full parcel serializer — includes nested related records."""
+    verifications    = VerificationSerializer(many=True, read_only=True)
+    disputes         = DisputeSerializer(many=True, read_only=True)
+    contract_events  = SmartContractEventSerializer(many=True, read_only=True)
+    status_display   = serializers.CharField(source='get_status_display', read_only=True)
 
     class Meta:
         model = LandParcel
         fields = [
-            'id', 'parcel_id', 'owner_name', 'owner_did',
-            'location', 'area_sqm', 'coordinates',
-            'status', 'status_display', 'blockchain_hash',
+            # Admin-filled
+            'id', 'instrument_number', 'parcel_id',
+            'owner_name', 'owner_email', 'owner_whatsapp',
+            'district', 'chiefdom', 'locality', 'location',
+            'area_sqm', 'coordinates', 'date_of_issuance',
+            # System-generated
+            'status', 'status_display',
+            'document_hash', 'data_hash', 'blockchain_hash',
+            'ipfs_cid', 'ipfs_url',
+            'owner_did', 'chain_tx_hash', 'anchor_timestamp',
             'last_action', 'registered_at', 'updated_at',
+            # Nested
             'verifications', 'disputes', 'contract_events',
         ]
-        read_only_fields = ['id', 'registered_at', 'updated_at']
+        read_only_fields = [
+            'id', 'document_hash', 'data_hash', 'blockchain_hash',
+            'anchor_timestamp', 'registered_at', 'updated_at',
+        ]
 
 
 class LandParcelListSerializer(serializers.ModelSerializer):
@@ -64,8 +74,17 @@ class LandParcelListSerializer(serializers.ModelSerializer):
     class Meta:
         model = LandParcel
         fields = [
-            'id', 'parcel_id', 'owner_name', 'owner_did',
-            'location', 'area_sqm', 'status', 'status_display',
-            'blockchain_hash', 'last_action', 'registered_at',
+            'id', 'instrument_number', 'parcel_id',
+            'owner_name', 'owner_email', 'owner_whatsapp',
+            'district', 'chiefdom', 'locality', 'location',
+            'area_sqm', 'date_of_issuance',
+            'status', 'status_display',
+            'document_hash', 'data_hash', 'blockchain_hash',
+            'ipfs_cid', 'ipfs_url',
+            'owner_did', 'chain_tx_hash', 'anchor_timestamp',
+            'last_action', 'registered_at',
         ]
-        read_only_fields = ['id', 'registered_at']
+        read_only_fields = [
+            'id', 'document_hash', 'data_hash', 'blockchain_hash',
+            'anchor_timestamp', 'registered_at',
+        ]

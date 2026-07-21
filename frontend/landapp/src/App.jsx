@@ -4,6 +4,7 @@ import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
 import VerifyPage from './pages/VerifyPage'
 import AdminDashboard from './pages/AdminDashboard'
+import SellerDashboard from './pages/SellerDashboard'
 
 // ── Minimal hash router ───────────────────────────────────────────────────────
 // Routes:  '/'       → LandingPage  (public)
@@ -65,6 +66,8 @@ function Router() {
     )
   } else if (path === '/login') {
     page = <LoginPage />
+  } else if (path === '/seller') {
+    page = <SellerDashboard />
   } else if (path === '/verify') {
     page = <VerifyPage />
   } else {

@@ -1,18 +1,28 @@
 {
   "name": "chain",
   "version": "1.0.0",
-  "description": "",
+  "description": "DLVS smart contracts — LandRegistry + Escrow",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.ts",
+    "node": "hardhat node",
+    "clean": "hardhat clean"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@nomicfoundation/hardhat-viem": "^3.0.9",
     "@types/node": "^22.20.1",
     "hardhat": "^3.10.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "viem": "^2.55.4"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1"
   }
 }
